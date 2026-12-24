@@ -36,8 +36,10 @@ model as written.
 (`[subject]` slot, camera, light direction, neutral background), one
 forced detail named on line two and present in line one, the 140 cap,
 banned quality words, contrast in the final clause, counted specifics,
-and how many subject classes the detail fits — then writes the winner
-to `/output/entry.txt`. Deterministic, no network, no dependencies.
+and how many subject classes the detail fits — then asserts the winner
+keeps its `[subject]` slot, its contrast clause, and its line-2 detail
+inside line 1 before writing it to `/output/entry.txt`. Deterministic,
+no network, no dependencies.
 
 ## Run
 

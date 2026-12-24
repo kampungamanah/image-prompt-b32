@@ -99,6 +99,10 @@ def main():
     assert entry.count("\n") == 1
     assert not any(b in entry.lower() for b in BANNED)
     assert specifics >= 3
+    assert "[subject]" in prompt          # winner stays reusable
+    assert ", but " in prompt.lower() or ", yet " in prompt.lower()
+    core = [w for w in detail.lower().split() if len(w) > 3]
+    assert core and sum(w in prompt.lower() for w in core) >= len(core) - 1
     out = os.environ.get("OUTPUT_PATH") or (
         "/output/entry.txt" if os.path.isdir("/output") else "output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
